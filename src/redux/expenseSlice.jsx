@@ -38,8 +38,6 @@ export const expenseSlice = createSlice({
       state.value = state.expenses.find((item) => item.id == action.payload);
     },
     updateExpense: (state, action) => {
-      console.log("old", state.expenses);
-      console.log("payload", action.payload);
       state.expenses = state.expenses.map((item) => {
         if (item.id === action.payload.id) {
           return {

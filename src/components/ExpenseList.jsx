@@ -9,7 +9,7 @@ const ExpenseList = () => {
 
   useEffect(() => {
     setFilteredExpenses(expenses);
-  }, []);
+  }, [expenses]);
 
   return (
     <>

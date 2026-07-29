@@ -26,16 +26,37 @@ export const expenseSlice = createSlice({
       console.log(state.expenses);
       saveExpenses(state.expenses);
     },
-    deleteExpense: (state) => {
-      state.value -= 1;
+    deleteExpense: (state, action) => {
+      state.expenses = state.expenses = state.expenses.filter(
+        (item) => item.id !== action.payload,
+      );
+
+      console.log(state.expenses);
+      saveExpenses(state.expenses);
+    },
+    editExpense: (state, action) => {
+      state.value = state.expenses.find((item) => item.id == action.payload);
     },
     updateExpense: (state, action) => {
-      state.value += action.payload;
+      console.log("old", state.expenses);
+      console.log("payload", action.payload);
+      state.expenses = state.expenses.map((item) => {
+        if (item.id === action.payload.id) {
+          return {
+            ...item,
+            ...action.payload,
+          };
+        }
+
+        return item;
+      });
+
+      saveExpenses(state.expenses);
     },
   },
 });
 
-export const { addExpense, deleteExpense, updateExpense } =
+export const { addExpense, deleteExpense, editExpense, updateExpense } =
   expenseSlice.actions;
 
 export default expenseSlice.reducer;

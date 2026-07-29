@@ -19,21 +19,21 @@ const Navbar = () => {
         </Link>
 
         {/* Navigation */}
-        {/* <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           <Link
-            to="/"
+            to={ROUTES.transactions}
             className="font-medium text-slate-600 transition hover:text-blue-600"
           >
-            Dashboard
+            Transactions
           </Link>
 
-          <Link
+          {/* <Link
             to={ROUTES.addExpense}
             className="font-medium text-slate-600 transition hover:text-blue-600"
           >
             Add Expense
-          </Link>
-        </nav> */}
+          </Link> */}
+        </nav>
 
         {/* Action Button */}
         <Link

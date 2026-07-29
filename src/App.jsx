@@ -6,6 +6,8 @@ import AddExpense from "./pages/AddExpense";
 import EditExpense from "./pages/EditExpense";
 import NotFound from "./pages/NotFound";
 import { routes } from "./routes/config";
+
+import { ToastContainer } from "react-toastify";
 export default function App() {
   return (
     <>
@@ -24,6 +26,7 @@ export default function App() {
          
           <Route path="/user" element={<User />} /> */}
         </Routes>
+        <ToastContainer />
       </div>
     </>
   );
